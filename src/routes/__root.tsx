@@ -93,6 +93,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "ResumeRoute — AI-matched jobs from your resume" },
+      { name: "description", content: "Resume Connect is a job matching web application that connects users with relevant job opportunities." },
+      { property: "og:description", content: "Resume Connect is a job matching web application that connects users with relevant job opportunities." },
+      { name: "twitter:description", content: "Resume Connect is a job matching web application that connects users with relevant job opportunities." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0ea968b2-c52c-427a-b218-de9ffbf4fa04/id-preview-6c4d126c--cc187769-2c9c-4813-9833-dbaf9f641cb5.lovable.app-1782413453060.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0ea968b2-c52c-427a-b218-de9ffbf4fa04/id-preview-6c4d126c--cc187769-2c9c-4813-9833-dbaf9f641cb5.lovable.app-1782413453060.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
