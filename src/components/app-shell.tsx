@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard,
   Upload,
@@ -14,7 +14,7 @@ import { Logo } from "@/components/logo";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { mockUser } from "@/lib/mock-data";
+import { useAuth } from "@/lib/auth";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -23,8 +23,26 @@ const navItems = [
   { to: "/profile", label: "Profile", icon: UserIcon },
 ] as const;
 
+function initials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .slice(0, 2)
+    .join("");
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { user, profile, signOut } = useAuth();
+  const navigate = useNavigate();
+  const name = profile?.full_name || user?.email?.split("@")[0] || "User";
+  const ini = initials(name);
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate({ to: "/" });
+  };
 
   return (
     <div className="min-h-screen bg-surface">
@@ -34,10 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="hidden flex-1 md:block">
             <div className="relative mx-auto max-w-md">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder="Search jobs, companies, skills…"
-                className="h-9 bg-surface pl-9"
-              />
+              <Input placeholder="Search jobs, companies, skills…" className="h-9 bg-surface pl-9" />
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -46,10 +61,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Button>
             <Avatar className="h-8 w-8">
               <AvatarFallback className="bg-primary text-primary-foreground text-xs">
-                {mockUser.name
-                  .split(" ")
-                  .map((p) => p[0])
-                  .join("")}
+                {ini}
               </AvatarFallback>
             </Avatar>
           </div>
@@ -62,16 +74,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="border-b border-border pb-3">
               <div className="flex items-center gap-3 px-2 py-2">
                 <Avatar className="h-10 w-10">
-                  <AvatarFallback className="bg-primary text-primary-foreground">
-                    {mockUser.name
-                      .split(" ")
-                      .map((p) => p[0])
-                      .join("")}
-                  </AvatarFallback>
+                  <AvatarFallback className="bg-primary text-primary-foreground">{ini}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">{mockUser.name}</p>
-                  <p className="truncate text-xs text-muted-foreground">{mockUser.title}</p>
+                  <p className="truncate text-sm font-medium">{name}</p>
+                  <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
                 </div>
               </div>
             </div>
@@ -83,9 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <Link
                       to={item.to}
                       className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                        active
-                          ? "bg-accent text-primary"
-                          : "text-foreground hover:bg-surface-hover"
+                        active ? "bg-accent text-primary" : "text-foreground hover:bg-surface-hover"
                       }`}
                     >
                       <item.icon className="h-4 w-4" />
@@ -95,13 +100,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                 );
               })}
             </ul>
-            <Link
-              to="/"
+            <button
+              onClick={handleSignOut}
               className="mt-3 flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-hover"
             >
               <LogOut className="h-4 w-4" />
               Sign out
-            </Link>
+            </button>
           </nav>
         </aside>
 
