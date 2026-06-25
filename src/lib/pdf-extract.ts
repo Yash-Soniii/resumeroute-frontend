@@ -1,5 +1,5 @@
 import * as pdfjsLib from "pdfjs-dist";
-// @ts-expect-error - worker URL import
+// @ts-ignore - worker URL import handled by Vite
 import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
