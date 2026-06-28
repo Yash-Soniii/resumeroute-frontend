@@ -17,7 +17,7 @@ export async function fetchAdzunaJobs(
   opts: { country?: string; resultsPerPage?: number } = {},
 ): Promise<AdzunaJob[]> {
   const country = opts.country ?? "in";
-  const what = keywords.slice(0, 6).join(" ").trim() || "software";
+const what = keywords[0]?.trim() || "python";
   const url = new URL(`https://api.adzuna.com/v1/api/jobs/${country}/search/1`);
   url.searchParams.set("app_id", APP_ID);
   url.searchParams.set("app_key", APP_KEY);
